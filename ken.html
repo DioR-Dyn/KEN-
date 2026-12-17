@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#122747">
+    <meta name="description" content="A warm, caring start for little learners at KEN Kim's Educare Nursery.">
+    <title>KEN Kim's Educare Nursery | A bright beginning</title>
+    <style>
+        @font-face {
+            font-family: "Caveat";
+            font-style: normal;
+            font-weight: 400 700;
+            font-display: swap;
+            src: url("fonts/caveat-latin.woff2") format("woff2");
+        }
+
+        :root {
+            color-scheme: light;
+            --navy: #122747;
+            --navy-soft: #203b5e;
+            --yellow: #f3c84b;
+            --yellow-pale: #fff6d8;
+            --cream: #e2e9f2;
+            --surface: #e7edf5;
+            --white: #fff;
+            --ink: #17273b;
+            --muted: #506078;
+            --line: #c9d4e2;
+            --shadow: 0 24px 70px rgba(18, 39, 71, .12);
+            --radius: 24px;
+            --glass-light: rgba(204, 216, 232, .84);
+            --glass-dark: rgba(18, 39, 71, .78);
+            --glass-border: rgba(255, 255, 255, .58);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 88px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: "Caveat", cursive;
+            font-size: 18px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            animation: page-fade-in .7s cubic-bezier(.4, 0, .2, 1) both;
+            transition: opacity .7s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        body.page-leaving {
+            pointer-events: none;
+            animation: page-fade-out .7s cubic-bezier(.4, 0, .2, 1) forwards;
+        }
+
+        @keyframes page-fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes page-fade-out {
+            from { opacity: 1; }
+            to { opacity: .22; }
+        }
+
+        .page-transition-overlay {
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: rgba(18, 39, 71, .2);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            backdrop-filter: blur(0);
+            -webkit-backdrop-filter: blur(0);
+            transition: opacity .7s cubic-bezier(.4, 0, .2, 1), backdrop-filter .7s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .7s;
+        }
+
+        .page-transition-overlay.is-visible {
+            opacity: 1;
+            visibility: visible;
+            backdrop-filter: blur(12px) saturate(1.2);
+            -webkit-backdrop-filter: blur(12px) saturate(1.2);
+            transition: opacity .7s cubic-bezier(.4, 0, .2, 1), backdrop-filter .7s cubic-bezier(.4, 0, .2, 1), visibility 0s;
+        }
+
+        .page-transition-logo {
+            display: grid;
+            width: min(230px, 60vw);
+            min-height: 0;
+            place-items: center;
+            padding: 0;
+            transform: scale(.9);
+            transition: transform .7s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .page-transition-overlay.is-visible .page-transition-logo {
+            transform: scale(1);
+        }
+
+        .page-transition-logo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 180px;
+            object-fit: contain;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #d5a620;
+            outline-offset: 4px;
+        }
+
+        .nav-inner,
+        .container {
+            width: min(1160px, calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .site-header {
+            position: sticky;
+            z-index: 20;
+            top: 0;
+            background: rgba(243, 246, 250, .96);
+            border-bottom: 1px solid rgba(18, 39, 71, .07);
+            backdrop-filter: blur(14px);
+        }
+
+        .nav-inner {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            padding: 10px 0 14px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 4px;
+            flex: 0 0 auto;
+            justify-content: center;
+        }
+
+        .brand-logo {
+            display: block;
+            width: 68px;
+            height: 68px;
+            flex: 0 0 auto;
+            border-radius: 12px;
+            background: var(--white);
+            object-fit: contain;
+        }
+
+        .brand-copy {
+            display: grid;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .brand-name {
+            color: var(--navy);
+            font-size: .96rem;
+            font-weight: 800;
+            letter-spacing: -.025em;
+        }
+
+        .brand-type {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .brand-motto {
+            margin-top: 3px;
+            color: var(--navy-soft);
+            font-size: .68rem;
+            font-weight: 750;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 9px;
+            color: #435166;
+            font-size: .89rem;
+            font-weight: 600;
+        }
+
+        .main-nav a:not(.nav-cta) {
+            padding: 8px 15px;
+            border: 1px solid rgba(18, 39, 71, .1);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .72);
+            transition: color .2s ease, background .2s ease, border-color .2s ease;
+        }
+
+        .main-nav .campus-switch {
+            border-color: rgba(75, 47, 105, .2);
+            background: #f4eff9;
+            color: #4b2f69;
+            font-weight: 750;
+        }
+
+        .main-nav a:not(.nav-cta):hover,
+        .main-nav a[aria-current="page"]:not(.nav-cta) {
+            border-color: var(--navy);
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .nav-cta,
+        .button {
+            display: inline-flex;
+            min-height: 47px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 20px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--yellow);
+            color: var(--navy);
+            font-size: .9rem;
+            font-weight: 800;
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+        .nav-cta:hover,
+        .button:hover {
+            transform: translateY(-2px);
+            background: #f7d56d;
+            box-shadow: 0 9px 20px rgba(18, 39, 71, .12);
+        }
+
+        .menu-toggle {
+            display: none;
+            position: absolute;
+            top: 17px;
+            right: 0;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--white);
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        .menu-toggle svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 76px 0 90px;
+            background:
+                radial-gradient(ellipse at 86% 9%, rgba(243, 200, 75, .14), transparent 25%),
+                var(--navy);
+        }
+
+        .hero .eyebrow {
+            color: var(--yellow);
+        }
+
+        .hero .eyebrow-mark {
+            background: rgba(243, 200, 75, .16);
+            color: var(--yellow);
+        }
+
+        .hero::before {
+            position: absolute;
+            top: 0;
+            right: -120px;
+            width: 380px;
+            height: 380px;
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1.02fr;
+            align-items: center;
+            gap: clamp(46px, 7vw, 92px);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--navy-soft);
+            font-size: .76rem;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow-mark {
+            display: grid;
+            width: 27px;
+            height: 27px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--yellow-pale);
+            color: #8a6710;
+            font-size: .84rem;
+            letter-spacing: 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        .hero h1 {
+            max-width: 570px;
+            margin: 19px 0 20px;
+            color: var(--white);
+            font-family: "Caveat", cursive;
+            font-size: clamp(3.2rem, 6vw, 5.45rem);
+            font-weight: 500;
+            letter-spacing: -.065em;
+            line-height: .99;
+        }
+
+        .hero h1 span {
+            position: relative;
+            z-index: 0;
+            white-space: nowrap;
+        }
+
+        .hero h1 span::after {
+            position: absolute;
+            z-index: -1;
+            right: 0;
+            bottom: 3px;
+            left: 0;
+            height: 14px;
+            border-radius: 10px;
+            background: var(--yellow);
+            content: "";
+            opacity: .8;
+        }
+
+        .hero-copy {
+            max-width: 470px;
+            margin-bottom: 28px;
+            color: rgba(255, 255, 255, .76);
+            font-size: 1.08rem;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .button-primary {
+            min-height: 54px;
+            padding-inline: 25px;
+            background: var(--yellow);
+            color: var(--navy);
+        }
+
+        .button-primary:hover {
+            background: #f7d56d;
+        }
+
+        .text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--white);
+            font-size: .91rem;
+            font-weight: 750;
+        }
+
+        .text-link svg {
+            width: 17px;
+            transition: transform .2s ease;
+        }
+
+        .text-link:hover svg {
+            transform: translateX(4px);
+        }
+
+        .hero-visual {
+            position: relative;
+            min-width: 0;
+            padding: 0 12px 22px 0;
+        }
+
+        .hero-photo-wrap {
+            position: relative;
+            overflow: hidden;
+            height: clamp(390px, 42vw, 530px);
+            border-radius: 44% 44% 24px 24px / 36% 36% 24px 24px;
+            background: #e6e2d7;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+        }
+
+        .hero-photo-wrap::after {
+            position: absolute;
+            inset: 45% 0 0;
+            background: linear-gradient(0deg, rgba(18, 39, 71, .34), transparent);
+            content: "";
+            pointer-events: none;
+        }
+
+        .hero-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 38%;
+        }
+
+        .photo-note {
+            position: absolute;
+            z-index: 1;
+            right: 26px;
+            bottom: 25px;
+            left: 26px;
+            color: var(--white);
+            font-family: "Caveat", cursive;
+            font-size: 1.28rem;
+            font-style: italic;
+        }
+
+        .floating-note {
+            position: absolute;
+            z-index: 2;
+            right: -24px;
+            bottom: 55px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 220px;
+            padding: 15px 19px;
+            border: 1px solid rgba(18, 39, 71, .06);
+            border-radius: 18px;
+            background: var(--white);
+            box-shadow: 0 14px 36px rgba(18, 39, 71, .14);
+        }
+
+        .floating-icon {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--yellow-pale);
+            color: var(--navy);
+        }
+
+        .floating-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .floating-note strong,
+        .floating-note span {
+            display: block;
+        }
+
+        .floating-note strong {
+            color: var(--navy);
+            font-size: .82rem;
+            line-height: 1.3;
+        }
+
+        .floating-note span {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: .73rem;
+        }
+
+        .hero-spark {
+            position: absolute;
+            top: 40px;
+            left: -22px;
+            color: var(--yellow);
+            font-size: 2.4rem;
+            transform: rotate(12deg);
+        }
+
+        .intro-band {
+            padding: 28px 0;
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .intro-band-inner {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .band-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 5px 12px;
+            color: rgba(255, 255, 255, .92);
+            font-size: .9rem;
+            font-weight: 650;
+            text-align: center;
+        }
+
+        .band-item + .band-item {
+            border-left: 1px solid rgba(255, 255, 255, .18);
+        }
+
+        .band-item svg {
+            width: 21px;
+            height: 21px;
+            flex: 0 0 auto;
+            color: var(--yellow);
+        }
+
+        .section {
+            padding: 106px 0;
+        }
+
+        .section-heading {
+            max-width: 620px;
+            margin: 0 auto 50px;
+            text-align: center;
+        }
+
+        .section-heading .eyebrow {
+            justify-content: center;
+        }
+
+        .section-heading h2 {
+            margin: 16px 0 13px;
+            color: var(--navy);
+            font-family: "Caveat", cursive;
+            font-size: clamp(2.4rem, 4vw, 3.55rem);
+            font-weight: 500;
+            letter-spacing: -.05em;
+            line-height: 1.1;
+        }
+
+        .section-heading p {
+            margin-bottom: 0;
+            color: var(--muted);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            column-gap: 20px;
+            row-gap: 34px;
+        }
+
+        .value-card {
+            min-height: 245px;
+            padding: 32px 30px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--surface);
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(18, 39, 71, .16);
+            box-shadow: 0 16px 35px rgba(18, 39, 71, .08);
+        }
+
+        .value-icon {
+            display: grid;
+            width: 52px;
+            height: 52px;
+            margin-bottom: 22px;
+            place-items: center;
+            border-radius: 17px;
+            background: var(--yellow-pale);
+            color: var(--navy);
+        }
+
+        .value-icon svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .value-card h3 {
+            margin-bottom: 9px;
+            color: var(--navy);
+            font-family: "Caveat", cursive;
+            font-size: 1.43rem;
+            font-weight: 600;
+            letter-spacing: -.025em;
+        }
+
+        .value-card p {
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: .94rem;
+        }
+
+        .welcome {
+            padding: 0 0 105px;
+        }
+
+        .welcome-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: clamp(40px, 7vw, 82px);
+            padding: clamp(28px, 5vw, 58px);
+            border-radius: 32px;
+            background: #e7edf5;
+        }
+
+        .welcome-image {
+            overflow: hidden;
+            min-height: 380px;
+            border-radius: 22px;
+            background: #ddd6c9;
+        }
+
+        .welcome-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 380px;
+            object-fit: cover;
+            object-position: center 42%;
+        }
+
+        .welcome-copy h2 {
+            margin: 15px 0 17px;
+            color: var(--navy);
+            font-family: "Caveat", cursive;
+            font-size: clamp(2.3rem, 4vw, 3.4rem);
+            font-weight: 500;
+            letter-spacing: -.05em;
+            line-height: 1.1;
+        }
+
+        .welcome-copy p {
+            margin-bottom: 25px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .welcome-copy .button {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .welcome-copy .button:hover {
+            background: var(--navy-soft);
+        }
+
+        .moments {
+            padding: 82px 0 100px;
+            background: var(--navy);
+        }
+
+        .moments .section-heading h2 {
+            color: var(--white);
+        }
+
+        .moments .section-heading p {
+            color: rgba(255, 255, 255, .72);
+        }
+
+        .moments .section-heading .eyebrow {
+            color: var(--yellow);
+        }
+
+        .moments-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .9fr .9fr;
+            gap: 18px;
+        }
+
+        .moment {
+            position: relative;
+            overflow: hidden;
+            min-height: 300px;
+            border-radius: 22px;
+            background: #e5e1d8;
+        }
+
+        .moment img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+
+        .moment:hover img {
+            transform: scale(1.04);
+        }
+
+        .moment-label {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            left: 14px;
+            width: fit-content;
+            padding: 9px 14px;
+            border: 1px solid rgba(255, 255, 255, .4);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .93);
+            color: var(--navy);
+            font-size: .8rem;
+            font-weight: 750;
+            backdrop-filter: blur(8px);
+        }
+
+        .admissions {
+            padding: 0 0 100px;
+        }
+
+        .admissions-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(260px, 350px);
+            align-items: stretch;
+            gap: 24px;
+        }
+
+        .admissions-card {
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: center;
+            align-content: center;
+            grid-template-rows: auto auto;
+            justify-items: start;
+            gap: 22px;
+            padding: clamp(34px, 6vw, 65px);
+            border-radius: 28px;
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .admissions-card::after {
+            position: absolute;
+            top: -110px;
+            right: 18%;
+            width: 340px;
+            height: 340px;
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+
+        .admissions-copy {
+            position: relative;
+            z-index: 1;
+            max-width: 620px;
+            min-width: 0;
+        }
+
+        .admissions-copy .eyebrow {
+            color: var(--yellow);
+        }
+
+        .admissions-copy h2 {
+            margin: 14px 0 11px;
+            font-family: "Caveat", cursive;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 500;
+            letter-spacing: -.04em;
+            line-height: 1.12;
+        }
+
+        .admissions-copy p {
+            max-width: 540px;
+            margin-bottom: 0;
+            color: rgba(255, 255, 255, .75);
+        }
+
+        .admissions-card .button {
+            position: relative;
+            z-index: 1;
+            flex: 0 0 auto;
+        }
+
+        .admissions-poster {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            margin: 0;
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, .55);
+            border-radius: 22px;
+            background: rgba(210, 221, 236, .84);
+            box-shadow: 0 16px 38px rgba(18, 39, 71, .16), inset 0 1px rgba(255, 255, 255, .85);
+            backdrop-filter: blur(14px) saturate(140%);
+            -webkit-backdrop-filter: blur(14px) saturate(140%);
+        }
+
+        .admissions-poster-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(18, 39, 71, .16);
+        }
+
+        .admissions-poster figcaption {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            padding: 12px 3px 2px;
+            color: var(--navy);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .admissions-poster figcaption a {
+            color: var(--navy);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .site-footer {
+            padding: 34px 0;
+            border-top: 1px solid var(--line);
+            background: var(--cream);
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer-note {
+            margin: 0;
+            color: var(--muted);
+            font-size: .82rem;
+            text-align: right;
+        }
+
+        .footer-note strong {
+            color: var(--navy);
+        }
+
+        @media (max-width: 1000px) {
+            .admissions-layout {
+                grid-template-columns: minmax(0, 1fr) minmax(240px, 310px);
+                align-items: center;
+            }
+
+            .admissions-card {
+                grid-template-columns: 1fr;
+                justify-items: start;
+                gap: 22px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav-inner {
+                width: min(100% - 36px, 560px);
+                padding: 10px 0;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+            .main-nav {
+                position: absolute;
+                z-index: 3;
+                top: 100%;
+                right: 0;
+                left: 0;
+                display: none;
+                align-items: stretch;
+                gap: 0;
+                padding: 12px 18px 18px;
+                border-bottom: 1px solid var(--line);
+                background: var(--cream);
+                box-shadow: 0 18px 24px rgba(18, 39, 71, .08);
+            }
+
+            .main-nav.is-open {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .main-nav a:not(.nav-cta) {
+                padding: 11px 15px;
+                border: 1px solid var(--line);
+                border-radius: 14px;
+                background: var(--white);
+                text-align: center;
+            }
+
+            .main-nav .nav-cta {
+                margin-top: 14px;
+                width: 100%;
+            }
+
+            .hero {
+                padding: 62px 0 72px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr .9fr;
+                gap: 36px;
+            }
+
+            .hero h1 {
+                font-size: clamp(3rem, 7vw, 4.5rem);
+            }
+
+            .floating-note {
+                right: -8px;
+            }
+
+            .welcome-card {
+                gap: 34px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .nav-inner,
+            .container {
+                width: min(100% - 36px, 560px);
+            }
+
+            .hero {
+                padding: 49px 0 60px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .hero h1 {
+                max-width: 500px;
+                font-size: clamp(3.25rem, 13vw, 5.1rem);
+            }
+
+            .hero-copy {
+                max-width: 520px;
+                font-size: 1rem;
+            }
+
+            .hero-visual {
+                margin-right: 8px;
+                padding-right: 0;
+            }
+
+            .hero-photo-wrap {
+                height: clamp(360px, 96vw, 510px);
+            }
+
+            .floating-note {
+                right: -10px;
+                bottom: 42px;
+            }
+
+            .hero-spark {
+                top: 12px;
+                left: -7px;
+            }
+
+            .intro-band-inner {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .band-item {
+                justify-content: flex-start;
+                padding: 12px 0;
+                text-align: left;
+            }
+
+            .band-item + .band-item {
+                border-top: 1px solid rgba(255, 255, 255, .18);
+                border-left: 0;
+            }
+
+            .section {
+                padding: 76px 0;
+            }
+
+            .moments {
+                padding: 68px 0 76px;
+            }
+
+            .section-heading {
+                margin-bottom: 34px;
+                text-align: left;
+            }
+
+            .section-heading .eyebrow {
+                justify-content: flex-start;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+                row-gap: 24px;
+            }
+
+            .value-card {
+                min-height: 0;
+                padding: 25px;
+            }
+
+            .value-icon {
+                margin-bottom: 16px;
+            }
+
+            .welcome {
+                padding-bottom: 76px;
+            }
+
+            .welcome-card {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                padding: 20px;
+                border-radius: 24px;
+            }
+
+            .welcome-image,
+            .welcome-image img {
+                min-height: 280px;
+            }
+
+            .welcome-copy {
+                padding: 0 4px 8px;
+            }
+
+            .moments-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .moment:first-child {
+                grid-column: 1 / -1;
+                min-height: 260px;
+            }
+
+            .moment:first-child img {
+                min-height: 260px;
+            }
+
+            .moment,
+            .moment img {
+                min-height: 205px;
+            }
+
+            .admissions {
+                padding-bottom: 72px;
+            }
+
+            .admissions-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .admissions-card {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 34px 26px;
+            }
+
+            .admissions-poster {
+                width: min(100%, 430px);
+                justify-self: center;
+            }
+
+            .footer-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .footer-note {
+                text-align: left;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+
+        .hero h1,
+        .photo-note,
+        .section-heading h2,
+        .value-card h3,
+        .welcome-copy h2,
+        .admissions-copy h2 {
+            font-family: "Caveat", cursive;
+        }
+
+        .site-header {
+            background: rgba(194, 208, 227, .9);
+            box-shadow: 0 8px 26px rgba(18, 39, 71, .08);
+            backdrop-filter: blur(20px) saturate(155%);
+            -webkit-backdrop-filter: blur(20px) saturate(155%);
+        }
+
+        .brand-logo {
+            width: 84px;
+            height: 84px;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            filter: drop-shadow(0 4px 8px rgba(18, 39, 71, .18));
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            letter-spacing: 0;
+        }
+
+        .brand-type {
+            margin-top: 1px;
+            font-size: 1.12rem;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .main-nav a:not(.nav-cta) {
+            border-color: rgba(255, 255, 255, .5);
+            background: rgba(210, 221, 236, .72);
+            box-shadow: inset 0 1px rgba(255, 255, 255, .7), 0 6px 16px rgba(18, 39, 71, .1);
+            backdrop-filter: blur(12px) saturate(150%);
+            -webkit-backdrop-filter: blur(12px) saturate(150%);
+        }
+
+        .main-nav a.campus-switch {
+            border-color: rgba(255, 255, 255, .5);
+            background: rgba(210, 221, 236, .72);
+            color: var(--navy);
+        }
+
+        .main-nav a:not(.nav-cta):hover,
+        .main-nav a[aria-current="page"]:not(.nav-cta) {
+            border-color: rgba(255, 255, 255, .4);
+            background: rgba(18, 39, 71, .88);
+            color: var(--white);
+            backdrop-filter: blur(12px) saturate(145%);
+            -webkit-backdrop-filter: blur(12px) saturate(145%);
+        }
+
+        .nav-cta,
+        .button {
+            border: 1px solid rgba(255, 255, 255, .72);
+            background: rgba(243, 200, 75, .88);
+            box-shadow: inset 0 1px rgba(255, 255, 255, .85), inset 0 -1px rgba(18, 39, 71, .08), 0 8px 22px rgba(18, 39, 71, .16);
+            font-size: 1rem;
+            backdrop-filter: blur(14px) saturate(160%);
+            -webkit-backdrop-filter: blur(14px) saturate(160%);
+        }
+
+        .nav-cta:hover,
+        .button:hover {
+            background: rgba(247, 213, 109, .94);
+        }
+
+        .button-dark,
+        .welcome-copy .button {
+            border-color: rgba(255, 255, 255, .3);
+            background: rgba(18, 39, 71, .88);
+            color: var(--white);
+            box-shadow: inset 0 1px rgba(255, 255, 255, .24), 0 8px 22px rgba(18, 39, 71, .2);
+            backdrop-filter: blur(14px) saturate(145%);
+            -webkit-backdrop-filter: blur(14px) saturate(145%);
+        }
+
+        .button-dark:hover,
+        .welcome-copy .button:hover {
+            background: rgba(32, 59, 94, .94);
+        }
+
+        .menu-toggle {
+            border: 1px solid rgba(255, 255, 255, .82);
+            background: rgba(210, 221, 236, .86);
+            box-shadow: inset 0 1px rgba(255, 255, 255, .9), 0 8px 20px rgba(18, 39, 71, .1);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .floating-note,
+        .value-card,
+        .welcome-card {
+            border: 1px solid rgba(255, 255, 255, .7);
+            background: var(--glass-light);
+            box-shadow: 0 14px 36px rgba(18, 39, 71, .1), inset 0 1px rgba(255, 255, 255, .92);
+            backdrop-filter: blur(16px) saturate(145%);
+            -webkit-backdrop-filter: blur(16px) saturate(145%);
+        }
+
+        .welcome-card {
+            background: rgba(190, 205, 225, .76);
+        }
+
+        .hero-photo-wrap,
+        .moment {
+            border: 1px solid rgba(255, 255, 255, .45);
+            box-shadow: 0 18px 42px rgba(5, 15, 32, .24);
+        }
+
+        .moment {
+            border-radius: 22px;
+        }
+
+        .admissions-card {
+            border: 1px solid rgba(255, 255, 255, .26);
+            background: var(--glass-dark);
+            box-shadow: 0 18px 42px rgba(18, 39, 71, .18), inset 0 1px rgba(255, 255, 255, .2);
+            backdrop-filter: blur(16px) saturate(130%);
+            -webkit-backdrop-filter: blur(16px) saturate(130%);
+        }
+
+        .moment-label {
+            border: 1px solid rgba(255, 255, 255, .72);
+            background: rgba(255, 255, 255, .62);
+            box-shadow: inset 0 1px rgba(255, 255, 255, .95), 0 6px 16px rgba(18, 39, 71, .12);
+            backdrop-filter: blur(16px) saturate(150%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
+        }
+
+        .site-footer {
+            background: rgba(194, 208, 227, .88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        @media (max-width: 900px) {
+            .main-nav {
+                border: 1px solid rgba(255, 255, 255, .7);
+                border-top: 0;
+                border-radius: 0 0 22px 22px;
+                background: rgba(194, 208, 227, .96);
+                backdrop-filter: blur(20px) saturate(155%);
+                -webkit-backdrop-filter: blur(20px) saturate(155%);
+            }
+
+            .main-nav a:not(.nav-cta) {
+                background: rgba(210, 221, 236, .82);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="brand" href="ken.html">
+                <img class="brand-logo" src="images/KEN%20logo.png" alt="KEN logo">
+                <span class="brand-copy">
+                    <span class="brand-name">KEN</span>
+                    <span class="brand-type">Kim's Educare Nursery</span>
+                    <span class="brand-motto">Hope for the Future!</span>
+                </span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"></path>
+                </svg>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+                <a href="our-approach.html">Our approach</a>
+                <a href="care-learning.html">Care &amp; learning</a>
+                <a href="life-at-ken.html">Life at KEN</a>
+                <a href="contact.html">Contact us</a>
+                <a class="campus-switch" href="kps/index.html">Kim's Primary School <span aria-hidden="true">↗</span></a>
+                <a class="nav-cta" href="enquiry.html">Enquire about a place <span aria-hidden="true">↗</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✦</span> A little place to grow</div>
+                    <h1>Big little<br>beginnings <span>start here.</span></h1>
+                    <p class="hero-copy">A warm welcome, caring faces and joyful days of discovery. At <strong>KEN (Kim's Educare Nursery)</strong>, little learners are free to explore, make friends and grow with confidence.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="our-approach.html">Discover KEN <span aria-hidden="true">→</span></a>
+                        <a class="text-link" href="our-approach.html">Get to know us
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <span class="hero-spark" aria-hidden="true">✳</span>
+                    <div class="hero-photo-wrap">
+                        <img class="hero-photo" src="images/Fun%20Stuff.jpg" alt="Young children welcoming a mascot at their school" fetchpriority="high">
+                        <div class="photo-note">Little moments. Lovely memories.</div>
+                    </div>
+                    <div class="floating-note">
+                        <span class="floating-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"></path>
+                                <path d="M12 7.5v5M9.5 10h5"></path>
+                            </svg>
+                        </span>
+                        <span><strong>Care in every moment</strong><span>A place to feel at home</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="intro-band" aria-label="What matters at KEN">
+            <div class="container intro-band-inner">
+                <div class="band-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"></path>
+                    </svg>
+                    Caring, nurturing days
+                </div>
+                <div class="band-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M5.6 18.4l2.1-2.1M12 21v-3M18.4 18.4l-2.1-2.1M21 12h-3M18.4 5.6l-2.1 2.1"></path>
+                        <circle cx="12" cy="12" r="4"></circle>
+                    </svg>
+                    Learning through play
+                </div>
+                <div class="band-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle>
+                        <path d="M3.5 19a5.5 5.5 0 0 1 11 0M14 15.5a4.5 4.5 0 0 1 6.5 3.5"></path>
+                    </svg>
+                    Growing together
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✦</span> The KEN way</div>
+                    <h2>A lovely start, built on care.</h2>
+                    <p>Every child deserves to feel safe, seen and excited to discover something new. That's the heart of each day at KEN.</p>
+                </div>
+                <div class="values-grid" id="care">
+                    <article class="value-card">
+                        <span class="value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"></path>
+                                <path d="M9.5 12h5M12 9.5v5"></path>
+                            </svg>
+                        </span>
+                        <h3>Care that feels close</h3>
+                        <p>A gentle, welcoming environment where little ones can settle in, feel secure and be themselves.</p>
+                    </article>
+                    <article class="value-card">
+                        <span class="value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M5.6 18.4l2.1-2.1M12 21v-3M18.4 18.4l-2.1-2.1M21 12h-3M18.4 5.6l-2.1 2.1"></path>
+                                <circle cx="12" cy="12" r="4"></circle>
+                            </svg>
+                        </span>
+                        <h3>Curiosity every day</h3>
+                        <p>Stories, songs, play and new experiences help children learn about themselves and the world around them.</p>
+                    </article>
+                    <article class="value-card">
+                        <span class="value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20V10"></path><path d="M12 13c-4.2 0-7-2.3-7-6 4.3 0 7 2.2 7 6ZM12 10c0-3.5 2.4-5.8 6.5-5.8 0 3.8-2.5 6-6.5 6Z"></path><path d="M5 21h14"></path>
+                            </svg>
+                        </span>
+                        <h3>Room to grow</h3>
+                        <p>Small everyday milestones are celebrated as children build confidence, friendships and independence.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="welcome" aria-labelledby="welcome-title">
+            <div class="container">
+                <div class="welcome-card">
+                    <div class="welcome-image">
+                        <img src="images/Movie%20Time.jpg" alt="Young children sharing a meal together in a colourful room" loading="lazy">
+                    </div>
+                    <div class="welcome-copy">
+                        <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✦</span> A home from home</div>
+                        <h2 id="welcome-title">Little people, big possibilities.</h2>
+                        <p>Starting nursery is a special step for the whole family. We believe the best days are filled with reassuring routines, caring connections and plenty of chances to play, wonder and try again.</p>
+                        <a class="button" href="enquiry.html">Come say hello <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section moments" id="moments">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✦</span> Little snapshots</div>
+                    <h2>Every day has a little magic.</h2>
+                    <p>From shared stories to quiet moments, childhood is made of a hundred small discoveries.</p>
+                </div>
+                <div class="moments-grid">
+                    <div class="moment">
+                        <img src="images/Learn%202.jpg" alt="A staff member practising first aid on a training infant mannequin" loading="lazy">
+                        <span class="moment-label">Care and safety</span>
+                    </div>
+                    <div class="moment">
+                        <img src="images/Rest.jpg" alt="A calm, colourful rest and play space for young children" loading="lazy">
+                        <span class="moment-label">Time to recharge</span>
+                    </div>
+                    <div class="moment">
+                        <img src="images/Agri.jpg" alt="A child exploring nature and helping a flower grow" loading="lazy">
+                        <span class="moment-label">Curious little explorers</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="admissions" id="admissions">
+            <div class="container">
+                <div class="admissions-layout">
+                    <div class="admissions-card">
+                        <div class="admissions-copy">
+                            <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✦</span> Your next little step</div>
+                            <h2>Ready to discover KEN?</h2>
+                            <p>We'd love to welcome your family. Get in touch with the school to ask about nursery places and arrange a visit.</p>
+                        </div>
+                        <a class="button" href="enquiry.html">Enquire about a KEN nursery place <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <figure class="admissions-poster">
+                        <a href="images/Enrollment%20poster.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size Kim's Primary School 2027 admissions poster">
+                            <img class="admissions-poster-image" src="images/Enrollment%20poster.jpg" alt="Kim's Primary School admissions poster: applications open for 2027, Stage 1 to Stage 6, Cambridge curriculum, a 1 to 15 student-teacher ratio, and swimming, taekwondo, music and physical education activities.">
+                        </a>
+                        <figcaption>
+                            <span>Kim's Primary School · Admissions 2027</span>
+                            <a href="images/KPS%20Prospectus%202026.pdf" target="_blank" rel="noopener noreferrer">View the 2026 prospectus (PDF) ↗</a>
+                            <a href="kps/index.html#admissions">Explore KPS admissions ↗</a>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="container footer-inner">
+            <a class="brand" href="ken.html">
+                <img class="brand-logo" src="images/KEN%20logo.png" alt="KEN logo">
+                <span class="brand-copy">
+                    <span class="brand-name">KEN</span>
+                    <span class="brand-type">Kim's Educare Nursery</span>
+                    <span class="brand-motto">Hope for the Future!</span>
+                </span>
+            </a>
+            <p class="footer-note"><strong>A bright beginning for little learners.</strong><br><a href="contact.html">Contact the school</a> to arrange a visit or ask about enrolment.</p>
+        </div>
+    </footer>
+
+    <script src="site.js" defer></script>
+</body>
+</html>
