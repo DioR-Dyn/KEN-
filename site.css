@@ -1504,6 +1504,738 @@ img {
     }
 }
 
+    .welcome-fest-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+        padding: 11px 18px;
+        border: 1px solid rgba(18, 39, 71, .16);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .76);
+        color: var(--navy);
+        font-weight: 750;
+        box-shadow: 0 8px 20px rgba(18, 39, 71, .08);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .welcome-fest-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px rgba(18, 39, 71, .14);
+    }
+
+    .funfest-page {
+        min-height: 100vh;
+        background: #f4f6fa;
+        color: var(--ink);
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 16px;
+    }
+
+    .funfest-page .brand-logo {
+        border-radius: 16px;
+        background: #fff;
+        object-fit: contain;
+    }
+
+    .funfest-page .brand-type {
+        font-size: .82rem;
+        letter-spacing: .02em;
+        text-transform: none;
+    }
+
+    .funfest-page .nav-inner {
+        width: min(1180px, calc(100% - 40px));
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 24px;
+        padding-block: 10px;
+    }
+
+    .funfest-page .brand {
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .funfest-page .brand-copy {
+        text-align: left;
+    }
+
+    .funfest-page .main-nav {
+        flex-wrap: wrap;
+    }
+
+    .funfest-page .menu-toggle {
+        display: none;
+    }
+
+    .funfest-container {
+        width: min(1120px, calc(100% - 40px));
+        margin-inline: auto;
+    }
+
+    .funfest-hero {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(72px, 10vw, 128px) 0;
+        background:
+            radial-gradient(circle at 82% 18%, rgba(243, 200, 75, .25), transparent 24%),
+            radial-gradient(circle at 10% 85%, rgba(82, 133, 186, .28), transparent 30%),
+            linear-gradient(135deg, #122747, #203b5e);
+        color: #fff;
+    }
+
+    .funfest-hero::after {
+        position: absolute;
+        right: -60px;
+        bottom: -180px;
+        width: 430px;
+        aspect-ratio: 1;
+        border: 1px solid rgba(255, 255, 255, .16);
+        border-radius: 50%;
+        box-shadow: 0 0 0 30px rgba(255, 255, 255, .035), 0 0 0 70px rgba(255, 255, 255, .025);
+        content: "";
+        pointer-events: none;
+    }
+
+    .funfest-hero-inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    .funfest-eyebrow {
+        margin: 0 0 12px;
+        color: #936c06;
+        font-size: .76rem;
+        font-weight: 800;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+    }
+
+    .funfest-hero .funfest-eyebrow {
+        color: var(--yellow);
+    }
+
+    .funfest-hero h1 {
+        max-width: 800px;
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3rem, 8vw, 6.4rem);
+        letter-spacing: -.055em;
+        line-height: .98;
+    }
+
+    .funfest-hero h1 span {
+        display: block;
+        color: var(--yellow);
+    }
+
+    .funfest-lead {
+        max-width: 620px;
+        margin: 22px 0 0;
+        color: rgba(255, 255, 255, .84);
+        font-size: clamp(1.05rem, 2vw, 1.24rem);
+        line-height: 1.65;
+    }
+
+    .funfest-primary-link {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        gap: 12px;
+        margin-top: 28px;
+        padding: 0 20px;
+        border-radius: 999px;
+        background: var(--yellow);
+        color: var(--navy);
+        font-weight: 800;
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .funfest-primary-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, .18);
+    }
+
+    .funfest-date-note {
+        margin: 26px 0 0;
+        color: rgba(255, 255, 255, .8);
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .funfest-date-note span {
+        padding-inline: 8px;
+        color: var(--yellow);
+    }
+
+    .funfest-countdown {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        width: min(720px, 100%);
+        margin: 28px auto 0;
+        padding: clamp(20px, 4vw, 32px);
+        border: 2px solid rgba(255, 255, 255, .85);
+        border-radius: 28px;
+        background:
+            radial-gradient(circle at 8% 18%, rgba(238, 70, 136, .18) 0 5px, transparent 6px),
+            radial-gradient(circle at 93% 22%, rgba(24, 164, 167, .2) 0 5px, transparent 6px),
+            radial-gradient(circle at 10% 88%, rgba(243, 200, 75, .52) 0 5px, transparent 6px),
+            radial-gradient(circle at 88% 82%, rgba(121, 92, 207, .18) 0 5px, transparent 6px),
+            linear-gradient(135deg, #fff5d5, #fff 54%, #e7f7ff);
+        box-shadow: 0 22px 54px rgba(5, 15, 31, .26), inset 0 2px rgba(255, 255, 255, .95);
+        text-align: center;
+        animation: countdown-celebrate 4s ease-in-out infinite;
+    }
+
+    .funfest-countdown::before,
+    .funfest-countdown::after {
+        position: absolute;
+        z-index: -1;
+        width: 13px;
+        height: 24px;
+        border-radius: 5px;
+        background: #df4d88;
+        content: "";
+        pointer-events: none;
+    }
+
+    .funfest-countdown::before {
+        top: 14px;
+        left: 18px;
+        transform: rotate(-24deg);
+    }
+
+    .funfest-countdown::after {
+        right: 18px;
+        bottom: 10px;
+        background: #168d8e;
+        transform: rotate(24deg);
+    }
+
+    @keyframes countdown-celebrate {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+    }
+
+    .funfest-countdown-heading {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 0 0 17px;
+        padding: 8px 17px;
+        border: 1px solid rgba(18, 39, 71, .12);
+        border-radius: 999px;
+        background: var(--navy);
+        color: var(--yellow);
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: .025em;
+        box-shadow: 0 6px 14px rgba(18, 39, 71, .17);
+    }
+
+    .funfest-countdown-heading span {
+        color: #ff79a9;
+    }
+
+    .funfest-countdown-units {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .funfest-countdown-units[hidden] {
+        display: none;
+    }
+
+    .funfest-countdown-unit {
+        display: grid;
+        min-height: 92px;
+        align-content: center;
+        justify-items: center;
+        gap: 6px;
+        border: 1px solid rgba(18, 39, 71, .08);
+        border-radius: 17px;
+        color: var(--navy);
+        box-shadow: 0 10px 22px rgba(18, 39, 71, .1), inset 0 1px rgba(255, 255, 255, .9);
+        animation: countdown-tick 3.2s ease-in-out infinite;
+    }
+
+    .funfest-countdown-unit:nth-child(1) {
+        background: #ffe2ed;
+    }
+
+    .funfest-countdown-unit:nth-child(2) {
+        background: #fff0bd;
+        animation-delay: .2s;
+    }
+
+    .funfest-countdown-unit:nth-child(3) {
+        background: #dff6ee;
+        animation-delay: .4s;
+    }
+
+    .funfest-countdown-unit:nth-child(4) {
+        background: #e4edff;
+        animation-delay: .6s;
+    }
+
+    @keyframes countdown-tick {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-3px); }
+    }
+
+    .funfest-countdown-unit > span {
+        font-size: clamp(2rem, 5vw, 2.8rem);
+        font-variant-numeric: tabular-nums;
+        font-weight: 900;
+        line-height: 1;
+    }
+
+    .funfest-countdown-unit small {
+        color: #40516a;
+        font-size: .7rem;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+    .funfest-countdown-status {
+        margin: 14px 0 0;
+        color: #506078;
+        font-size: .8rem;
+    }
+
+    .funfest-countdown.is-live .funfest-countdown-status,
+    .funfest-countdown.is-ended .funfest-countdown-status {
+        color: var(--navy);
+        font-size: 1.05rem;
+        font-weight: 800;
+    }
+
+    .funfest-details,
+    .funfest-posters {
+        padding: clamp(58px, 8vw, 92px) 0;
+    }
+
+    .funfest-section-heading {
+        max-width: 720px;
+        margin-bottom: 30px;
+    }
+
+    .funfest-section-heading h2,
+    .funfest-tickets h2,
+    .funfest-contact h2 {
+        margin: 0;
+        color: var(--navy);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        letter-spacing: -.035em;
+        line-height: 1.1;
+    }
+
+    .funfest-section-heading > p:last-child {
+        margin: 12px 0 0;
+        color: var(--muted);
+    }
+
+    .funfest-info-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .funfest-info-card {
+        padding: 24px;
+        border: 1px solid rgba(18, 39, 71, .08);
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 14px 36px rgba(18, 39, 71, .07);
+    }
+
+    .funfest-info-icon {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border-radius: 14px;
+        background: var(--yellow-pale);
+        font-size: 1.25rem;
+    }
+
+    .funfest-info-card h3 {
+        margin: 15px 0 5px;
+        color: var(--navy);
+        font-size: 1.1rem;
+    }
+
+    .funfest-info-card p {
+        margin: 0;
+        color: var(--muted);
+    }
+
+    .funfest-info-card > a {
+        display: inline-block;
+        margin-top: 10px;
+        color: #365b88;
+        font-weight: 750;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .funfest-tickets {
+        display: grid;
+        grid-template-columns: minmax(220px, .7fr) minmax(0, 1.5fr);
+        align-items: center;
+        gap: 34px;
+        margin-top: 22px;
+        padding: clamp(24px, 5vw, 42px);
+        border-radius: 24px;
+        background: #fff3c9;
+    }
+
+    .funfest-tickets h2 {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+    }
+
+    .funfest-tickets > div > p:last-child {
+        margin: 10px 0 0;
+        color: var(--muted);
+    }
+
+    .funfest-price-list {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .funfest-price-list li {
+        display: flex;
+        min-height: 90px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        padding: 12px;
+        border: 1px solid rgba(18, 39, 71, .08);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, .82);
+    }
+
+    .funfest-price-list span {
+        color: var(--muted);
+        font-size: .8rem;
+        line-height: 1.3;
+    }
+
+    .funfest-price-list strong {
+        color: var(--navy);
+        font-size: 1.3rem;
+    }
+
+    .funfest-posters {
+        background: #e7edf5;
+    }
+
+    .funfest-poster-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 22px;
+    }
+
+    .funfest-poster-card {
+        overflow: hidden;
+        margin: 0;
+        border: 1px solid rgba(18, 39, 71, .1);
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: 0 18px 45px rgba(18, 39, 71, .12);
+    }
+
+    .funfest-poster-open {
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 12px;
+        border: 0;
+        background: #fff;
+        cursor: zoom-in;
+    }
+
+    .funfest-poster-open img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+    }
+
+    .funfest-poster-action {
+        position: absolute;
+        right: 24px;
+        bottom: 24px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 13px;
+        border: 1px solid rgba(255, 255, 255, .3);
+        border-radius: 999px;
+        background: rgba(18, 39, 71, .92);
+        color: #fff;
+        font-size: .88rem;
+        font-weight: 750;
+        opacity: 0;
+        transform: translateY(5px);
+        transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .funfest-poster-open:hover .funfest-poster-action,
+    .funfest-poster-open:focus-visible .funfest-poster-action {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .funfest-poster-card figcaption {
+        padding: 0 18px 18px;
+        color: var(--navy);
+        font-weight: 750;
+    }
+
+    .funfest-contact {
+        padding: 50px 0;
+        background: #fff;
+    }
+
+    .funfest-contact-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+    }
+
+    .funfest-contact h2 {
+        font-size: clamp(1.7rem, 3vw, 2.4rem);
+    }
+
+    .funfest-contact-links {
+        display: grid;
+        gap: 8px;
+    }
+
+    .funfest-contact-links a {
+        color: #365b88;
+        font-weight: 750;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .funfest-footer {
+        padding: 22px 0;
+        background: var(--navy);
+        color: rgba(255, 255, 255, .82);
+    }
+
+    .funfest-footer > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .funfest-footer a {
+        color: var(--yellow);
+        font-weight: 750;
+    }
+
+    .funfest-dialog {
+        width: min(980px, calc(100% - 28px));
+        max-width: none;
+        max-height: calc(100dvh - 28px);
+        padding: 16px;
+        overflow: auto;
+        border: 1px solid rgba(255, 255, 255, .7);
+        border-radius: 20px;
+        background: #f8fafc;
+        color: var(--navy);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, .35);
+    }
+
+    .funfest-dialog::backdrop {
+        background: rgba(9, 20, 38, .78);
+        backdrop-filter: blur(5px);
+    }
+
+    .funfest-dialog-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 12px;
+    }
+
+    .funfest-dialog-header p {
+        margin: 0;
+        font-weight: 800;
+    }
+
+    .funfest-dialog-header button,
+    .funfest-dialog-content > button {
+        display: grid;
+        min-width: 42px;
+        min-height: 42px;
+        place-items: center;
+        border: 1px solid rgba(18, 39, 71, .18);
+        border-radius: 12px;
+        background: #fff;
+        color: var(--navy);
+        font: inherit;
+        font-weight: 750;
+        cursor: pointer;
+    }
+
+    .funfest-dialog-content {
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr) 42px;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .funfest-dialog-content img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        max-height: calc(100dvh - 150px);
+        margin-inline: auto;
+        object-fit: contain;
+    }
+
+    .funfest-dialog-content > button {
+        font-size: 1.8rem;
+    }
+
+    .funfest-dialog-hint {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: .86rem;
+        text-align: center;
+    }
+
+    @media (max-width: 900px) {
+        .funfest-page .menu-toggle {
+            display: inline-flex;
+            position: static;
+        }
+
+        .funfest-page .nav-inner {
+            position: relative;
+            width: min(100% - 36px, 720px);
+        }
+
+        .funfest-page .main-nav {
+            position: absolute;
+            z-index: 5;
+            top: 100%;
+            right: -18px;
+            left: -18px;
+            display: none;
+            align-items: stretch;
+            flex-direction: column;
+            gap: 5px;
+            padding: 12px 18px 18px;
+            border: 1px solid rgba(255, 255, 255, .72);
+            border-top: 0;
+            border-radius: 0 0 20px 20px;
+            background: rgba(194, 208, 227, .97);
+            box-shadow: 0 16px 28px rgba(18, 39, 71, .14);
+        }
+
+        .funfest-page .main-nav.is-open {
+            display: flex;
+        }
+
+        .funfest-page .main-nav a:not(.nav-cta) {
+            text-align: center;
+        }
+
+        .funfest-tickets {
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .funfest-container {
+            width: min(100% - 32px, 520px);
+        }
+
+        .funfest-page .nav-inner {
+            width: min(100% - 36px, 560px);
+        }
+
+        .funfest-page .brand-logo {
+            width: 58px;
+            height: 58px;
+        }
+
+        .funfest-page .brand-name {
+            font-size: 1.12rem;
+        }
+
+        .funfest-info-grid,
+        .funfest-poster-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .funfest-price-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .funfest-price-list li:last-child {
+            grid-column: 1 / -1;
+        }
+
+        .funfest-contact-inner,
+        .funfest-footer > div {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .funfest-dialog {
+            padding: 10px;
+        }
+
+        .funfest-countdown {
+            padding: 22px 13px 17px;
+        }
+
+        .funfest-countdown-units {
+            gap: 6px;
+        }
+
+        .funfest-countdown-unit {
+            min-height: 70px;
+            border-radius: 12px;
+        }
+
+        .funfest-countdown-unit small {
+            font-size: .58rem;
+            letter-spacing: .03em;
+        }
+
+        .funfest-dialog-content {
+            grid-template-columns: 36px minmax(0, 1fr) 36px;
+            gap: 5px;
+        }
+
+        .funfest-dialog-content > button {
+            min-width: 36px;
+            min-height: 36px;
+        }
+    }
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -1511,5 +2243,10 @@ img {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
+    }
+
+    .funfest-countdown,
+    .funfest-countdown-unit {
+        animation: none !important;
     }
 }
