@@ -868,6 +868,53 @@
             text-underline-offset: 3px;
         }
 
+        .ken-admissions-documents {
+            margin-top: 24px;
+            padding: clamp(24px, 4vw, 36px);
+            border: 1px solid rgba(18, 39, 71, .1);
+            border-radius: 24px;
+            background: rgba(255, 255, 255, .72);
+            box-shadow: 0 14px 34px rgba(18, 39, 71, .08);
+        }
+
+        .ken-admissions-documents h2 {
+            margin: 0;
+            color: var(--navy);
+            font-size: clamp(1.7rem, 3vw, 2.2rem);
+        }
+
+        .ken-admissions-documents > p {
+            margin: 6px 0 18px;
+            color: var(--muted);
+        }
+
+        .ken-document-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .ken-document-links a {
+            display: inline-flex;
+            min-height: 46px;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 17px;
+            border: 1px solid rgba(18, 39, 71, .18);
+            border-radius: 999px;
+            background: var(--white);
+            color: var(--navy);
+            font-weight: 750;
+            text-align: center;
+            text-decoration: none;
+            transition: transform .2s ease, background .2s ease;
+        }
+
+        .ken-document-links a:hover {
+            transform: translateY(-2px);
+            background: var(--yellow-pale);
+        }
+
         .site-footer {
             padding: 34px 0;
             border-top: 1px solid var(--line);
@@ -1489,10 +1536,18 @@
                         </a>
                         <figcaption>
                             <span>Kim's Primary School · Admissions 2027</span>
-                            <a href="images/KPS%20Prospectus%202026.pdf" target="_blank" rel="noopener noreferrer">View the 2026 prospectus (PDF) ↗</a>
+                            <a href="kps/KPS%20prospectus.pdf" target="_blank" rel="noopener noreferrer">View the KPS prospectus (PDF) ↗</a>
                             <a href="kps/index.html#admissions">Explore KPS admissions ↗</a>
                         </figcaption>
                     </figure>
+                </div>
+                <div class="container ken-admissions-documents" aria-labelledby="ken-documents-title">
+                    <h2 id="ken-documents-title">KEN family resources</h2>
+                    <p>View the latest nursery fees and learn more about KEN in the prospectus.</p>
+                    <div class="ken-document-links">
+                        <a href="KEN%2020262027%20FEE%20STRUCTURE%20.pdf" target="_blank" rel="noopener noreferrer">View KEN 2026–2027 fee structure (PDF) ↗</a>
+                        <a href="Prospectus%202026%20KEN.pdf" target="_blank" rel="noopener noreferrer">View the KEN 2026 prospectus (PDF) ↗</a>
+                    </div>
                 </div>
             </div>
         </section>
